@@ -1,0 +1,30 @@
+start: "2012-01-01"
+end: null              # null 이면 오늘까지
+initial_cash: 10000000 # 1,000만 원
+
+costs:
+  commission: 0.0001   # Namuh PLUG 국내주식 API 수수료 0.01%
+  slippage: 0.0005     # 호가 스프레드·체결 오차 가정 0.05%
+
+# 비교할 전략 목록. type 은 trader.strategies.REGISTRY 의 키.
+strategies:
+  - name: "KODEX200 보유 (기준선)"
+    type: buy_hold
+    params: {weights: {"069500": 1.0}}
+
+  - name: "주식60/채권40 월간 리밸런싱"
+    type: buy_hold
+    params:
+      weights: {"069500": 0.3, "133690": 0.3, "114260": 0.4}
+      rebalance: monthly
+
+  - name: "KODEX200 이동평균(20/120)"
+    type: ma_cross
+    params: {ticker: "069500", short: 20, long: 120, off_ticker: "153130"}
+
+  - name: "듀얼모멘텀 (국내·미국 주식 / 국채)"
+    type: dual_momentum
+    params:
+      risk: ["069500", "133690"]
+      safe: "114260"
+      lookback: 252

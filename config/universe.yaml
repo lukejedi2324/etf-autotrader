@@ -1,0 +1,12 @@
+# 대상 ETF 목록. 코드(6자리)가 기준이고 이름은 참고용이다.
+# 운용사 브랜드 변경으로 이름은 바뀔 수 있다 (예: KOSEF -> 다른 브랜드).
+etfs:
+  "069500": {name: "KODEX 200", group: kr_equity}
+  "229200": {name: "KODEX 코스닥150", group: kr_equity}
+  "133690": {name: "TIGER 미국나스닥100", group: us_equity}
+  "360750": {name: "TIGER 미국S&P500", group: us_equity}
+  "114260": {name: "KODEX 국고채3년", group: kr_bond}
+  "148070": {name: "국고채10년 (구 KOSEF)", group: kr_bond}
+  "305080": {name: "TIGER 미국채10년선물", group: us_bond}
+  "132030": {name: "KODEX 골드선물(H)", group: commodity}
+  "153130": {name: "KODEX 단기채권", group: cash_like}
