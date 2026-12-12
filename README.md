@@ -14,7 +14,8 @@
 ```bash
 uv sync --extra data                                  # 의존성 설치
 uv run python scripts/fetch_data.py                   # ETF 일봉 받기 (data/ 에 캐시)
-uv run python scripts/run_backtest.py                 # 전략 비교 -> reports/summary.md
+uv run python scripts/run_backtest.py                 # 장기 전략 비교 -> reports/summary.md
+uv run python scripts/evaluate_monthly.py             # 한 달 투자 기준 비교 -> reports/monthly.md
 uv run pytest                                         # 테스트
 ```
 
@@ -26,8 +27,10 @@ uv run pytest                                         # 테스트
 config/        universe.yaml(대상 ETF), backtest.yaml(기간·비용·비교할 전략)
 src/trader/
   data/        가격 수집(FinanceDataReader), parquet 캐시, PriceData
-  strategies/  전략: 가격 -> 목표 비중 (buy_hold, ma_cross, dual_momentum)
-  backtest/    비중 기반 엔진(다음날 시가 체결, 수수료·슬리피지), 성과 지표
+  strategies/  전략: 가격 -> 목표 비중 (buy_hold, ma_cross, dual_momentum,
+               trend_filter, momentum_rotation, rsi_revert)
+  backtest/    비중 기반 엔진(다음날 시가 체결), 변동성 돌파 시뮬레이터(장중 체결),
+               한 달 단위 평가(windows.py), 성과 지표
   broker/      증권사 인터페이스 (paper, nh 구현 예정)
 scripts/       fetch_data.py, run_backtest.py
 tests/
@@ -39,13 +42,21 @@ tests/
 2. `strategies/__init__.py`의 `REGISTRY`에 등록합니다.
 3. `config/backtest.yaml`에 파라미터와 함께 추가하고 `run_backtest.py`를 돌립니다.
 
+## 한 달 실투자 계획
+
+- 투자금 300만 원, 2026-12-21 시작, 약 20거래일 (`config/live.yaml`)
+- 전략 선정 기준: 과거 매주를 시작일로 "현금에서 시작해 21거래일 운용 후 청산"을 반복한 분포
+  (중앙값, 하위 5%, 최악, 플러스 비율, 비용 2배 민감도). `config/monthly.yaml`
+- 후보: 추세필터, 주간 모멘텀 로테이션, RSI(3) 평균회귀, 변동성 돌파 (장중 실행)
+- 한 달 실적만으로 전략 우열은 판단할 수 없다. 목표는 자동 운영 검증, 체결 차이 측정, 손실 한도 준수.
+
 ## 진행 상황
 
 - [x] 1. 뼈대, CI
 - [x] 2. 데이터 수집과 캐시
 - [x] 3. 백테스트 엔진, 기준 전략 3종
-- [ ] 4. 전략 추가 (변동성 돌파, RSI 평균회귀, 자산배분 등)
-- [ ] 5. 워크포워드·표본 외 검증으로 전략 선정
+- [x] 4. 단기 전략 추가 (추세필터, 모멘텀 로테이션, RSI 평균회귀, 변동성 돌파)
+- [x] 5. 한 달 단위 평가 도구 (`evaluate_monthly.py`)
 - [ ] 6. 가상매매 (`broker/paper.py`)
 - [ ] 7. Namuh PLUG 연동 (`broker/nh.py`, Mac)
 - [ ] 8. 소액 실매매

@@ -1,0 +1,47 @@
+# 한 달(21거래일) 단위 전략 평가 설정. scripts/evaluate_monthly.py 가 읽는다.
+start: "2014-01-01"
+initial_cash: 3000000  # 실제 투자금 300만 원 (1주 단위 반올림까지 실제와 같게)
+horizon: 21            # 한 달 = 약 21거래일
+step: 5                # 구간 시작일 간격 (5 = 매주)
+recent_days: 252       # "최근 1년" 따로 보기
+
+costs:
+  commission: 0.0001   # Namuh PLUG 국내주식 0.01%
+  slippage: 0.0005
+cost_stress: 2.0       # 비용을 이 배수로 올려서도 확인
+
+# 후보 전략. type: buy_hold, trend_filter, momentum_rotation, rsi_revert, vol_breakout, ...
+candidates:
+  - name: "기준선: KODEX200 한 달 보유"
+    type: buy_hold
+    params: {weights: {"069500": 1.0}}
+
+  - name: "기준선: 나스닥100 한 달 보유"
+    type: buy_hold
+    params: {weights: {"133690": 1.0}}
+
+  - name: "추세필터 KODEX200 (20일선)"
+    type: trend_filter
+    params: {ticker: "069500", window: 20, off_ticker: "153130"}
+
+  - name: "추세필터 나스닥100 (20일선)"
+    type: trend_filter
+    params: {ticker: "133690", window: 20, off_ticker: "153130"}
+
+  - name: "모멘텀 로테이션 (주간, 20일)"
+    type: momentum_rotation
+    params:
+      candidates: ["069500", "229200", "133690", "132030", "148070"]
+      safe: "153130"
+      lookback: 20
+      top: 1
+      rebalance: weekly
+
+  - name: "RSI(3) 평균회귀 KODEX200"
+    type: rsi_revert
+    params: {ticker: "069500", period: 3, entry: 15, exit: 60, trend: 200, max_hold: 10,
+             off_ticker: "153130"}
+
+  - name: "변동성 돌파 KODEX200 (k=0.5, 5일선 필터)"
+    type: vol_breakout
+    params: {ticker: "069500", k: 0.5, ma_filter: 5}

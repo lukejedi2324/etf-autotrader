@@ -1,0 +1,15 @@
+# 실투자 설정. 시작 전에 확정하고, 운용 중에는 바꾸지 않는다.
+capital: 3000000            # 투자금 300만 원
+start_date: "2026-12-21"
+end_date: "2027-01-20"      # 약 20거래일 (12/25, 12/31, 1/1 휴장)
+strategy: null              # evaluate_monthly.py 결과로 선택 후 기입 (candidates 의 name)
+
+risk:
+  max_monthly_loss: 0.05    # 평가손실 -5%(15만 원) 도달 시 전량 매도 후 중지
+  max_order_value: 3000000  # 1회 주문 최대 금액
+  allowed_tickers: ["069500", "229200", "133690", "132030", "148070", "153130"]
+
+exit:
+  liquidate_on_end: true    # 마지막 날 전량 정리
+
+dry_run: true               # 실제 주문은 사용자가 false 로 바꿀 때만

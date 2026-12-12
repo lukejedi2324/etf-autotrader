@@ -5,11 +5,15 @@ import pytest
 from trader.data import PriceData
 
 
-def make_prices(close: dict[str, list[float]], open_: dict[str, list[float]] | None = None):
+def make_prices(close, open_=None, high=None, low=None):
     dates = pd.bdate_range("2020-01-01", periods=len(next(iter(close.values()))))
-    c = pd.DataFrame(close, index=dates, dtype=float)
-    o = pd.DataFrame(open_ or close, index=dates, dtype=float)
-    return PriceData(open=o, close=c)
+
+    def frame(d):
+        return None if d is None else pd.DataFrame(d, index=dates, dtype=float)
+
+    return PriceData(
+        open=frame(open_ or close), close=frame(close), high=frame(high), low=frame(low)
+    )
 
 
 @pytest.fixture

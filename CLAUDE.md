@@ -7,6 +7,12 @@
 - 테스트: `uv run pytest`
 - 린트: `uv run ruff check . && uv run ruff format --check .`
 - 백테스트: `uv run python scripts/run_backtest.py` (네트워크 없으면 `--source synthetic`)
+- 한 달 평가: `uv run python scripts/evaluate_monthly.py`
+
+## 현재 목표
+- 300만 원, 2026-12-21부터 약 한 달 실투자 (`config/live.yaml`). 전략은 한 달 분포로 고른다.
+- 남은 일: broker/paper.py, broker/nh.py(Namuh PLUG), execution/(rebalancer, risk, journal),
+  scripts/run_daily.py. 실주문은 dry_run 기본.
 
 ## 설계 원칙
 - 전략(`strategies/`)은 목표 비중만 낸다. 주문·증권사 코드를 전략에 넣지 않는다.
