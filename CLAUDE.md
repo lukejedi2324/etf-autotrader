@@ -11,8 +11,9 @@
 
 ## 현재 목표
 - 300만 원, 2026-12-21부터 약 한 달 실투자 (`config/live.yaml`). 전략은 한 달 분포로 고른다.
-- 남은 일: broker/paper.py, broker/nh.py(Namuh PLUG), execution/(rebalancer, risk, journal),
-  scripts/run_daily.py. 실주문은 dry_run 기본.
+- 실투자 전략: 추세필터 나스닥100 (20일선). 변동성 돌파는 장중 가상매매로만.
+- 남은 일: broker/nh.py(Namuh PLUG). API가이드 상세는 로그인해야 보이므로 사용자가 준 사양으로만
+  구현한다. 엔드포인트·필드를 추측해서 만들지 않는다. 실주문은 dry_run 기본.
 
 ## 설계 원칙
 - 전략(`strategies/`)은 목표 비중만 낸다. 주문·증권사 코드를 전략에 넣지 않는다.

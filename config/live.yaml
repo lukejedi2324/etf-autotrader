@@ -2,12 +2,17 @@
 capital: 3000000            # 투자금 300만 원
 start_date: "2026-12-21"
 end_date: "2027-01-20"      # 약 20거래일 (12/25, 12/31, 1/1 휴장)
-strategy: null              # evaluate_monthly.py 결과로 선택 후 기입 (candidates 의 name)
+strategy: "추세필터 나스닥100 (20일선)"   # config/monthly.yaml candidates 의 name
+broker: paper                # paper(가상) / nh(실계좌, 연동 완료 후)
 
 risk:
   max_monthly_loss: 0.05    # 평가손실 -5%(15만 원) 도달 시 전량 매도 후 중지
   max_order_value: 3000000  # 1회 주문 최대 금액
   allowed_tickers: ["069500", "229200", "133690", "132030", "148070", "153130"]
+
+costs:
+  commission: 0.0001
+  slippage: 0.0005
 
 exit:
   liquidate_on_end: true    # 마지막 날 전량 정리

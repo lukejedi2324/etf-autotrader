@@ -1,0 +1,19 @@
+# Namuh PLUG 연결 정보. nhplug.com 에 로그인한 뒤 API가이드에서 확인해 채운다.
+# 비밀값(APP KEY/Secret, HTS ID, 계좌번호)은 여기 말고 Mac 의 .env 에만 넣는다.
+domain:
+  real: null    # API가이드 > 접근토큰발급 > "운영 도메인"
+  mock: null    # "모의투자 도메인" (모의투자만 쓰면 서비스가 해지될 수 있음에 주의)
+use_mock: false
+
+# 각 API의 URL. 가이드의 "URL" 항목을 그대로 적는다.
+paths:
+  token: null            # OAuth 인증 > 접근토큰발급
+  revoke: null           # 접근토큰폐기
+  balance: null          # 국내_주식_조회_잔고
+  buyable: null          # 국내_주식_조회_매수가능수량
+  price: null            # 국내_주식_시세_현재가
+  daily: null            # 국내_주식_시세_기간별
+  buy: null              # 국내_주식_주문_현금매수
+  sell: null             # 국내_주식_주문_현금매도
+  reserve: null          # 국내_주식_주문_예약
+  fills: null            # 국내_주식_조회_체결

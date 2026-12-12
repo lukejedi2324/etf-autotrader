@@ -19,6 +19,14 @@ uv run python scripts/evaluate_monthly.py             # 한 달 투자 기준 �
 uv run pytest                                         # 테스트
 ```
 
+매일 장 마감 후(15:40 이후) 가상매매:
+
+```bash
+uv run python scripts/run_daily.py
+```
+
+상태는 `state/`, 매매일지는 `logs/`에 저장됩니다 (둘 다 커밋하지 않음).
+
 네트워크 없이 연습하려면 `--source synthetic`을 붙이면 됩니다 (가짜 가격).
 
 ## 구조
@@ -57,8 +65,9 @@ tests/
 - [x] 3. 백테스트 엔진, 기준 전략 3종
 - [x] 4. 단기 전략 추가 (추세필터, 모멘텀 로테이션, RSI 평균회귀, 변동성 돌파)
 - [x] 5. 한 달 단위 평가 도구 (`evaluate_monthly.py`)
-- [ ] 6. 가상매매 (`broker/paper.py`)
-- [ ] 7. Namuh PLUG 연동 (`broker/nh.py`, Mac)
+- [x] 6. 가상매매 (`broker/paper.py`), 주문 생성·안전장치·매매일지, `scripts/run_daily.py`
+- [ ] 7. Namuh PLUG 연동 (`broker/nh.py`, Mac). 뼈대와 오류코드만 있음. API가이드(로그인 필요)의
+      도메인·URL·필드를 `config/nh.yaml`에 채운 뒤 구현
 - [ ] 8. 소액 실매매
 
 ## 알려진 한계
