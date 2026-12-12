@@ -24,9 +24,7 @@ class FdrSource:
         try:
             import FinanceDataReader as fdr
         except ImportError as e:  # pragma: no cover - 선택 의존성
-            raise ImportError(
-                "FinanceDataReader 가 필요합니다: uv sync --extra data"
-            ) from e
+            raise ImportError("FinanceDataReader 가 필요합니다: uv sync --extra data") from e
         df = fdr.DataReader(ticker, start, end)
         if df.empty:
             raise ValueError(f"{ticker}: 데이터가 없습니다 (코드 확인 필요)")
@@ -45,9 +43,11 @@ class SyntheticSource:
 
     def fetch(self, ticker: str, start: str, end: str | None = None) -> pd.DataFrame:
         dates = pd.bdate_range(start, end or pd.Timestamp.today().normalize())
-        rng = np.random.default_rng(self.seed + int.from_bytes(ticker.encode(), "little") % 10_000)
+        ticker_seed = int.from_bytes(ticker.encode(), "little") % 10_000
+        rng = np.random.default_rng(self.seed + ticker_seed)
         dt = 1 / 252
-        rets = rng.normal((self.mu - 0.5 * self.sigma**2) * dt, self.sigma * np.sqrt(dt), len(dates))
+        drift = (self.mu - 0.5 * self.sigma**2) * dt
+        rets = rng.normal(drift, self.sigma * np.sqrt(dt), len(dates))
         close = 10_000 * np.exp(np.cumsum(rets))
         gap = rng.normal(0, self.sigma * np.sqrt(dt) * 0.3, len(dates))
         open_ = np.r_[close[0], close[:-1]] * np.exp(gap)
